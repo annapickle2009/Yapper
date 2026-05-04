@@ -1,81 +1,115 @@
 import {
+  Badge,
   Box,
+  Button,
   Container,
   Heading,
-  Text,
+  HStack,
   Input,
-  Button,
+  Text,
   VStack,
 } from "@chakra-ui/react";
 
-import tweet_card from "./components/tweet_card";
-
 function App() {
   const tweets = [
-  {
-    name: "Maya Johnson",
-    username: "@maya_codes",
-    time: "2m",
-    text: "Just got my Vite app running with Chakra UI. The hardest part was realizing components are just fancy building blocks.",
-    likes: 14,
-    replies: 3,
-    tag: "Web Dev",
-  },
-  {
-    name: "Ethan Brooks",
-    username: "@ethanbuilds",
-    time: "12m",
-    text: "Today I learned that a Stack is basically a cleaner way to organize stuff on a page without fighting CSS forever.",
-    likes: 22,
-    replies: 5,
-    tag: "Chakra",
-  },
-  {
-    name: "Ava Smith",
-    username: "@ava_secure",
-    time: "25m",
-    text: "Hardcoding data first actually makes sense. Get the page looking right, then connect real data later.",
-    likes: 31,
-    replies: 8,
-    tag: "Cyber 301",
-  },
-];
+    {
+      name: "Maya Johnson",
+      username: "@maya_codes",
+      time: "2m",
+      text: "Just got my first React page running. Components are starting to make sense.",
+      likes: 14,
+      replies: 3,
+      tag: "Web Dev",
+    },
+    {
+      name: "Ethan Brooks",
+      username: "@ethanbuilds",
+      time: "12m",
+      text: "Hardcoding data first helps me focus on the page layout before adding real input.",
+      likes: 22,
+      replies: 5,
+      tag: "React",
+    },
+    {
+      name: "Ava Smith",
+      username: "@ava_secure",
+      time: "25m",
+      text: "A .map() lets us turn an array of data into repeated cards on the screen.",
+      likes: 31,
+      replies: 8,
+      tag: "Cyber 301",
+    },
+  ];
 
   return (
-  <Box bg="pink" minH="100vh" py={8}>
-    <Container maxW="650px">
-      <VStack gap={5} align="stretch">
-        <Box bg="white" p={6} borderRadius="2xl" boxShadow="md">
-          <Heading size="lg" color="pink.600">
-            Yapper
-          </Heading>
-          <Text color="gray.400" mt={2}>
-            A simple Twitter clone built with Vite and Chakra UI.
-          </Text>
-        </Box>
-        <Box bg="white" p={5} borderRadius="2xl" boxShadow="md">
-          <VStack gap={3} align="stretch">
-            <Text fontWeight="bold" color="pink.600">
-              Create a post
+    <Box bg="pink.300" minH="100vh" py={8}>
+      <Container maxW="650px">
+        <VStack gap={5} align="stretch">
+          <Box bg="pink.500" p={6} borderRadius="2xl" boxShadow="md">
+            <Heading size="lg" color="white">
+              Yapper
+            </Heading>
+            <Text color="white" mt={2}>
+              A simple Twitter-style homepage built with React and Chakra UI.
             </Text>
-            <Input
-              placeholder="What's happening?"
-              bg="white"
+          </Box>
+
+          <Box bg="pink.500" p={5} borderRadius="2xl" boxShadow="md">
+            <VStack gap={3} align="stretch">
+              <Text fontWeight="bold" color="white">
+                Create a post
+              </Text>
+              <Input
+                placeholder="What's happening?"
+                bg="pink.300"
+                borderColor="white"
+                color="white"
+              />
+              <Button alignSelf="flex-end" bg="pink.600" color="white">
+                Yap
+              </Button>
+            </VStack>
+          </Box>
+
+          {tweets.map((tweet) => (
+            <Box
+              key={tweet.username}
+              bg="pink.500"
+              p={5}
+              borderRadius="2xl"
+              boxShadow="md"
+              border="1px solid"
               borderColor="white"
-              color="white"
-            />
-            <Button colorScheme="twitter" alignSelf="flex-end">
-              Yap
-            </Button>
-          </VStack>
-        </Box>
-        {tweets.map((tweet, index) => (
-            tweets.map({ tweet, index })
-        ))}
-      </VStack>
-    </Container>
-  </Box>
-);
+            >
+              <VStack align="stretch" gap={3}>
+                <HStack justify="space-between" align="start">
+                  <Box>
+                    <HStack>
+                      <Text fontWeight="bold" color="white">
+                        {tweet.name}
+                      </Text>
+                      <Badge colorPalette="blue">{tweet.tag}</Badge>
+                    </HStack>
+                    <Text color="gray.400" fontSize="sm">
+                      {tweet.username} · {tweet.time}
+                    </Text>
+                  </Box>
+                </HStack>
+
+                <Text color="white">{tweet.text}</Text>
+
+                <HStack gap={6} color="gray.400" fontSize="sm">
+                  <Text>💬 {tweet.replies}</Text>
+                  <Text>❤️ {tweet.likes}</Text>
+                  <Text>🔁 Share</Text>
+                </HStack>
+              </VStack>
+            </Box>
+          ))}
+        </VStack>
+      </Container>
+    </Box>
+  );
 }
 
 export default App;

@@ -1,3 +1,6 @@
+import {useState} from "react";
+import tweetsData from "./data/tweets.json";
+import type { Tweet } from "./types/tweet";
 import {
   Badge,
   Box,
@@ -11,35 +14,48 @@ import {
 } from "@chakra-ui/react";
 
 function App() {
-  const tweets = [
-    {
-      name: "Maya Johnson",
-      username: "@maya_codes",
-      time: "2m",
-      text: "Just got my first React page running. Components are starting to make sense.",
-      likes: 14,
-      replies: 3,
-      tag: "Web Dev",
-    },
-    {
-      name: "Ethan Brooks",
-      username: "@ethanbuilds",
-      time: "12m",
-      text: "Hardcoding data first helps me focus on the page layout before adding real input.",
-      likes: 22,
-      replies: 5,
-      tag: "React",
-    },
-    {
-      name: "Ava Smith",
-      username: "@ava_secure",
-      time: "25m",
-      text: "A .map() lets us turn an array of data into repeated cards on the screen.",
-      likes: 31,
-      replies: 8,
-      tag: "Cyber 301",
-    },
-  ];
+  // tweets is the current list of tweets on the page
+  // setTweets is how React updates the list of tweets
+  // we start with the tweets from the json file
+  const [tweets, setTweets] = useState<Tweet[]>(tweetsData as Tweet[])
+  // input is what is currently typed in the box
+  // setInput is how react updates it
+  const [input, setInput] = useState(" ");
+  // what happens when user clicks yap button
+  const handleYap = () => {
+    // if input is empty, stop
+    if(!input.trim()) return;
+
+    const newTweet: Tweet ={
+      id: Date.now(),
+      name: "guest",
+      username: "@guest",
+      createdAt: new Date().toISOString(),
+      text: input.trim(),
+      likes: 0,
+      replies: 0,
+    }
+    // put new tweet first then copy old tweets
+    setTweets([newTweet, ...tweets]);
+    setInput("");
+  }
+
+    // Save the current time once during this render.
+  const currentTime = new Date().toISOString();
+
+  // Helper function that turns a date into "now", "2m", "3h", or "2d".
+  const timeAgo = (iso?: string) => {
+    if (!iso) return "now";
+    const diff = new Date(currentTime).getTime() - new Date(iso).getTime();
+    const sec = Math.floor(diff / 1000);
+    if (sec < 60) return "now";
+    const min = Math.floor(sec / 60);
+    if (min < 60) return `${min}m`;
+    const hr = Math.floor(min / 60);
+    if (hr < 24) return `${hr}h`;
+    const day = Math.floor(hr / 24);
+    return `${day}d`;
+  };
 
   return (
     <Box bg="pink.300" minH="100vh" py={8}>
@@ -64,8 +80,13 @@ function App() {
                 bg="pink.300"
                 borderColor="white"
                 color="white"
+                value={input}
+                // every time the user types, update input
+                onChange = {(userText) => setInput(userText.target.value)}
               />
-              <Button alignSelf="flex-end" bg="pink.600" color="white">
+              <Button alignSelf="flex-end" bg="pink.600" color="white"
+              onClick={handleYap}
+              >
                 Yap
               </Button>
             </VStack>
@@ -91,7 +112,7 @@ function App() {
                       <Badge colorPalette="blue">{tweet.tag}</Badge>
                     </HStack>
                     <Text color="gray.400" fontSize="sm">
-                      {tweet.username} · {tweet.time}
+                      {tweet.username} · {timeAgo(tweet.createdAt)}
                     </Text>
                   </Box>
                 </HStack>
@@ -99,8 +120,8 @@ function App() {
                 <Text color="white">{tweet.text}</Text>
 
                 <HStack gap={6} color="gray.400" fontSize="sm">
-                  <Text>💬 {tweet.replies}</Text>
-                  <Text>❤️ {tweet.likes}</Text>
+                  <Text>💬 {tweet.replies ?? 0}</Text>
+                  <Text>❤️ {tweet.likes ?? 0}</Text>
                   <Text>🔁 Share</Text>
                 </HStack>
               </VStack>
